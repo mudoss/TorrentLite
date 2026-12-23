@@ -1,0 +1,19 @@
+# Build output
+*.exe
+*.pdb
+*.obj
+bin/
+obj/
+publish/
+
+# User data
+TorrentLite.data/
+*.user
+*.suo
+.vs/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

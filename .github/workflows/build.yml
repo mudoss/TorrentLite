@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build TorrentLite.exe
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (!(Test-Path $csc)) { $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" }
+          if (!(Test-Path $csc)) { throw "csc.exe (.NET Framework 4.x) not found" }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $refs = @("/r:System.dll", "/r:System.Core.dll", "/r:System.Drawing.dll", "/r:System.Windows.Forms.dll", "/r:System.Numerics.dll")
+          $src = (Get-ChildItem src\*.cs | ForEach-Object { $_.FullName })
+          & $csc /nologo /target:winexe /optimize+ /debug- /warn:1 /platform:anycpu /main:TorrentLite.Program /out:dist\TorrentLite.exe /win32icon:app.ico /win32manifest:app.manifest @refs @src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item TorrentLite.exe.config dist\TorrentLite.exe.config
+
+      - name: Build Setup.exe
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (!(Test-Path $csc)) { $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" }
+          $refs = @("/r:System.dll", "/r:System.Core.dll", "/r:System.Drawing.dll", "/r:System.Windows.Forms.dll", "/r:System.Numerics.dll")
+          $src = (Get-ChildItem src\*.cs | ForEach-Object { $_.FullName })
+          & $csc /nologo /target:winexe /optimize+ /debug- /warn:1 /platform:anycpu /main:TorrentLite.SetupProgram /out:dist\Setup.exe /win32icon:app.ico /win32manifest:setup.manifest /resource:dist\TorrentLite.exe,TorrentLite.payload @refs @src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package portable ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package\TorrentLite\src | Out-Null
+          Copy-Item dist\TorrentLite.exe, TorrentLite.exe.config, app.ico, app.manifest, setup.manifest, build.cmd, setup.bat, README.txt package\TorrentLite\
+          Copy-Item src\*.cs package\TorrentLite\src\
+          Compress-Archive -Path package\TorrentLite -DestinationPath dist\TorrentLite.zip -Force
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: TorrentLite-win-anycpu
+          path: |
+            dist/TorrentLite.exe
+            dist/TorrentLite.exe.config
+            dist/Setup.exe
+            dist/TorrentLite.zip
