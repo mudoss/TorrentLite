@@ -7,6 +7,12 @@ It compiles to a single native executable with the compiler that ships with Wind
 ![.NET](https://img.shields.io/badge/.NET%20Framework-4.x-512BD4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+## Screenshots
+
+| Main window | Options |
+| --- | --- |
+| ![Main window](docs/screenshots/main-window.png) | ![Options](docs/screenshots/options.png) |
+
 ## Features
 
 - **Files and magnets** — `.torrent` files and `magnet:` links (with `ut_metadata`), HTTP/HTTPS/UDP trackers, incoming and outgoing connections.
