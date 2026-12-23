@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Net;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -70,6 +71,21 @@ namespace TorrentLite
             catch (Exception) { }
         }
 
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        static extern int GetCurrentPackageFullName(ref int packageFullNameLength, StringBuilder packageFullName);
+
+        /// <summary>Returns true when the process runs with MSIX package identity (Microsoft Store build).</summary>
+        static bool IsPackaged()
+        {
+            try
+            {
+                int length = 0;
+                // ERROR_INSUFFICIENT_BUFFER (122) means the process has a package identity.
+                return GetCurrentPackageFullName(ref length, null) == 122;
+            }
+            catch (Exception) { return false; }
+        }
+
         static string FindDataDir()
         {
             string appData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TorrentLite");
@@ -82,7 +98,7 @@ namespace TorrentLite
                 chosen = Path.Combine(Path.GetTempPath(), "TorrentLite");
                 Directory.CreateDirectory(chosen);
             }
-            if (chosen == appData)
+            if (chosen == appData && !IsPackaged())
             {
                 MigrateAndRemove(portable, appData);
                 string dd = Drives.DataDrive();

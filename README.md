@@ -33,6 +33,8 @@ It compiles to a single native executable with the compiler that ships with Wind
 
 Grab the latest **`TorrentLite-Setup.exe`** or the portable **`TorrentLite.zip`** from the [Releases](https://github.com/mudoss/TorrentLite/releases) page.
 
+> **Microsoft Store:** an MSIX package is prepared in [`store/`](store/SUBMISSION.md) (English and Turkish Store listings included). The listing goes live after the Partner Center submission — see the [submission guide](store/SUBMISSION.md).
+
 ### Installer (`TorrentLite-Setup.exe`)
 
 Per-user installer — run it and follow the wizard (destination folder, desktop shortcut, `.torrent` and `magnet:` associations, launch after install). It also offers two optional administrator steps, both performed with a single UAC prompt:
@@ -98,7 +100,10 @@ A GitHub Actions workflow (`.github/workflows/build.yml`) builds the same binari
 | `src/Upnp.cs`, `src/NatPmp.cs` | UPnP and NAT-PMP / PCP port mapping |
 | `src/Bencode.cs`, `src/Util.cs`, `src/Native.cs`, `src/Flags.cs` | Bencode codec, helpers, Win32 interop, country flags |
 | `src/Setup.cs` | Installer and uninstaller logic |
+| `store/` | Microsoft Store packaging: MSIX build script, manifest template, tile images, English + Turkish listings |
+| `docs/screenshots/` | Screenshots used by the README and the Store listing |
 | `README.txt` | Short plain-text readme shipped inside the ZIP |
+| `PRIVACY.md` | Privacy policy (linked from the Store listing) |
 
 ## License
 

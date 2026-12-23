@@ -1,0 +1,7 @@
+{
+  "_comment": "Fill in the two identity values from Partner Center: your app > Product identity (Package/Identity/Name and Package/Identity/Publisher). They are public. Leave PublisherDisplayName as your developer display name.",
+  "IdentityName": "0Placeholder.TorrentLite",
+  "Publisher": "CN=00000000-0000-0000-0000-000000000000",
+  "PublisherDisplayName": "mudoss",
+  "Version": "1.0.0.0"
+}

@@ -5,6 +5,10 @@
 bin/
 obj/
 publish/
+dist/
+.msix
+.msixbundle
+.msixupload
 
 # User data
 TorrentLite.data/
