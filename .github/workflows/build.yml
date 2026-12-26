@@ -46,11 +46,6 @@ jobs:
           Copy-Item src\*.cs package\TorrentLite\src\
           Compress-Archive -Path package\TorrentLite -DestinationPath dist\TorrentLite.zip -Force
 
-      - name: Build Microsoft Store package (MSIX, placeholder identity)
-        shell: pwsh
-        run: |
-          ./store/build-msix.ps1 -AllowPlaceholder -OutDir dist
-
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -60,4 +55,3 @@ jobs:
             dist/TorrentLite.exe.config
             dist/Setup.exe
             dist/TorrentLite.zip
-            dist/TorrentLite.msix
