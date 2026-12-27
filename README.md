@@ -1,5 +1,7 @@
 # TorrentLite
 
+![Preview](docs/screenshots/main-window.png)
+
 TorrentLite is an ultra-lightweight BitTorrent client for Windows.
 
 ## What It Is Used For
@@ -12,6 +14,14 @@ TorrentLite is a minimal, resource-efficient BitTorrent client designed for down
 - **🧲 Magnet & Torrent Support**: Easily add and download torrents.
 - **📊 Speed Tracking**: Monitor download and upload speeds.
 - **🪶 Ultra-Lightweight**: Minimal CPU and RAM footprint.
+
+---
+
+## Screenshots / Previews
+
+![Preview](docs/screenshots/main-window.png)
+
+![Preview](docs/screenshots/options.png)
 
 ---
 
